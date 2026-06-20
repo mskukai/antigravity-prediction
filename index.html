@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBO Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="main-header" class="hidden">
+        <div class="header-container">
+            <h1>⚾ KBO Predictor</h1>
+            <nav>
+                <button id="nav-dashboard" class="active">오늘의 경기</button>
+                <button id="nav-ranking">랭킹</button>
+                <button id="nav-mypreds">내 예측</button>
+                <button id="nav-admin" class="hidden">관리자</button>
+                <button id="nav-logout">로그아웃</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app">
+        <!-- Auth View -->
+        <section id="view-auth" class="view active">
+            <div class="auth-container">
+                <h1 class="logo">⚾ KBO Predictor</h1>
+                <p class="subtitle">승부를 예측하고 최고의 팬이 되세요!</p>
+                
+                <div class="tabs">
+                    <button id="tab-login" class="active">로그인</button>
+                    <button id="tab-signup">회원가입</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="form-login" class="active-form">
+                    <input type="text" id="login-id" placeholder="아이디" required>
+                    <input type="password" id="login-pw" placeholder="비밀번호" required>
+                    <button type="submit" class="btn-primary">로그인</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="form-signup" class="hidden-form">
+                    <input type="text" id="signup-id" placeholder="원하는 아이디" required>
+                    <button type="button" id="btn-check-id" class="btn-secondary">중복 확인</button>
+                    <p id="id-msg" class="msg"></p>
+                    <input type="password" id="signup-pw" placeholder="비밀번호" required>
+                    <input type="password" id="signup-pw-confirm" placeholder="비밀번호 재확인" required>
+                    <button type="submit" id="btn-signup-submit" class="btn-primary" disabled>회원가입</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="view hidden">
+            <div class="dashboard-header">
+                <h2>오늘의 KBO 경기 <span id="dashboard-date" style="font-size: 1rem; color: var(--text-muted); font-weight: normal; margin-left: 10px;"></span></h2>
+                <div class="user-stats">
+                    <span id="user-display-name"></span>님 | 내 포인트: <strong id="user-points">0</strong>점
+                </div>
+            </div>
+            
+            <div id="match-container" class="grid-container">
+                <!-- Match cards will be injected here by app.js -->
+            </div>
+        </section>
+
+        <!-- Ranking View -->
+        <section id="view-ranking" class="view hidden">
+            <div class="ranking-header">
+                <h2>유저 랭킹</h2>
+                <div class="ranking-filters">
+                    <button class="filter-btn active" data-period="season">시즌</button>
+                    <button class="filter-btn" data-period="month">월간</button>
+                    <button class="filter-btn" data-period="week">주간</button>
+                </div>
+            </div>
+            
+            <div class="ranking-board">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>순위</th>
+                            <th>아이디</th>
+                            <th>포인트</th>
+                            <th>적중률</th>
+                            <th>적중 경기 수</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ranking-body">
+                        <!-- Ranking rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- My Predictions (Calendar) View -->
+        <section id="view-mypreds" class="view hidden">
+            <div class="dashboard-header">
+                <h2>내 예측 기록 (달력)</h2>
+                <div>
+                    <label for="calendar-date">날짜 선택: </label>
+                    <input type="date" id="calendar-date" class="date-picker">
+                    <button id="btn-show-all-preds" class="btn-secondary" style="margin-left: 10px; padding: 0.5rem 1rem;">모든 예측 보기</button>
+                </div>
+            </div>
+            
+            <div id="mypreds-match-container" class="grid-container">
+                <!-- Historic match cards injected here -->
+            </div>
+        </section>
+
+        <!-- Admin View -->
+        <section id="view-admin" class="view hidden">
+            <div class="dashboard-header">
+                <h2>관리자 모드 (결과 입력)</h2>
+            </div>
+            
+            <div id="admin-match-container" class="grid-container">
+                <!-- Admin match cards will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Match Detail Modal -->
+    <div id="modal-match-detail" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detail-teams">팀 vs 팀</h2>
+                <button id="btn-close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-section">
+                    <h3>현재 순위</h3>
+                    <p id="detail-standings">Loading...</p>
+                </div>
+                <div class="detail-section">
+                    <h3>상대 전적</h3>
+                    <p id="detail-h2h">Loading...</p>
+                </div>
+                <div class="detail-section">
+                    <h3>주요 선수 성적 (선발투수/타자)</h3>
+                    <p id="detail-players">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
